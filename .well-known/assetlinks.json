@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ambar.music",
+      "sha256_cert_fingerprints": ["DC:1B:C8:E7:4A:71:A4:5F:9C:01:32:16:D4:0E:D2:2A:CF:1F:74:B0:15:B2:C0:8F:8D:58:4B:2F:58:ED:B1:2E"]
+    }
+  }
+]

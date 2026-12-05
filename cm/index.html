@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Music</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1F1E1D; color: #F5F4EF;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 360px; padding: 32px 24px; text-align: center; }
+  .logo { width: 72px; height: 72px; margin: 0 auto 20px; border-radius: 20px; background: #D97757;
+          display: grid; place-items: center; font-size: 36px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { color: #B8B5AD; line-height: 1.5; margin: 0 0 24px; }
+  a.btn { display: block; padding: 14px; border-radius: 14px; background: #D97757; color: #1F1E1D;
+          font-weight: 600; text-decoration: none; margin-bottom: 12px; }
+  a.alt { color: #D97757; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">♪</div>
+  <h1 id="title">Claude Music</h1>
+  <p id="text">Este enlace se abre con la app Claude Music.</p>
+  <a class="btn" href="https://github.com/tobyvidal/claude-music-releases/releases/latest">Descargar Claude Music</a>
+  <a class="alt" id="alt" hidden></a>
+</main>
+<script>
+  // Si tienes la app, Android la abre antes de llegar aquí. Si no, te llevamos a YouTube
+  // cuando se puede (canciones y listas); para playlists compartidas y fiestas hace falta la app.
+  const q = new URLSearchParams(location.search);
+  const id = /^[A-Za-z0-9_-]{11}$/;
+  const v = q.get("v"), l = q.get("l");
+  if (v && id.test(v)) {
+    location.replace("https://music.youtube.com/watch?v=" + v);
+  } else if (l) {
+    const ids = l.split(",").filter(x => id.test(x)).slice(0, 50).join(",");
+    if (ids) location.replace("https://www.youtube.com/watch_videos?video_ids=" + ids);
+  } else if (q.get("p")) {
+    document.getElementById("title").textContent = q.get("n") ? "«" + q.get("n") + "»" : "Playlist compartida";
+    document.getElementById("text").textContent =
+      "Te han invitado a una playlist compartida. Instala Claude Music y vuelve a abrir este enlace.";
+  } else if (q.get("f")) {
+    document.getElementById("title").textContent = "¡Te han invitado a una fiesta!";
+    document.getElementById("text").textContent =
+      "Instala Claude Music, vuelve a abrir este enlace y podrás poner canciones (código " +
+      q.get("f").replace(/[^A-Za-z0-9]/g, "").slice(0, 5).toUpperCase() + ").";
+  }
+</script>
+</body>
+</html>
